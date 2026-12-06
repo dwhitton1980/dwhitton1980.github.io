@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una caminata y un tour en Río para Jonathon</title>
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #1c1914;
+    --muted: #5c564c;
+    --line: #e6dfd2;
+    --accent: #9a4a1f;
+    --warn-bg: #f8ece0;
+    --warn-ink: #6b3a12;
+    --pick: #1f4d3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+    font-size: 28px;
+  }
+  .page {
+    width: 1080px;
+    margin: 0 auto;
+    background: var(--paper);
+  }
+  .shot { width: 1080px; overflow: hidden; background: var(--paper); }
+  .hero { position: relative; width: 1080px; height: 500px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .hero .shade {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 120px 56px 40px;
+    background: linear-gradient(to top, rgba(20,16,12,.82), rgba(20,16,12,0));
+    color: #fff;
+  }
+  .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 18px; opacity: .9; margin: 0 0 8px; }
+  h1 { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 600; font-size: 58px; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+  .pad { padding: 32px 56px 36px; }
+  .meta { color: var(--muted); font-size: 24px; margin: 0 0 22px; }
+  .welcome { font-size: 30px; line-height: 1.35; margin: 0 0 20px; }
+  .warn {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border-left: 6px solid var(--accent);
+    padding: 22px 24px; border-radius: 4px; margin: 0 0 32px;
+  }
+  .warn strong { display: block; font-size: 26px; margin-bottom: 8px; }
+  .warn p { margin: 0; font-size: 24px; }
+  .metrics { display: flex; gap: 16px; margin: 0 0 24px; }
+  .metric { flex: 1; background: #f3eee6; border-radius: 12px; padding: 20px 18px; }
+  .metric .val { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; }
+  .metric .lab { font-size: 18px; color: var(--muted); margin-top: 4px; }
+  .metric .det { font-size: 18px; color: var(--muted); }
+  h2 { font-family: "Newsreader", Georgia, serif; font-size: 42px; line-height: 1.15; margin: 0 0 20px; letter-spacing: -0.02em; }
+  table { width: 100%; border-collapse: collapse; font-size: 24px; margin: 0 0 24px; }
+  th, td { text-align: left; padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }
+  td:last-child, th:last-child { text-align: right; }
+  tr.pick td { background: #eef5f0; font-weight: 600; }
+  .props { margin: 0; }
+  .props div { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 24px; }
+  .props dt { color: var(--muted); font-weight: 600; }
+  .props dd { margin: 0; }
+  .badge {
+    display: inline-block; background: var(--pick); color: #fff;
+    font-size: 18px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 999px; margin: 0 0 16px; font-weight: 650;
+  }
+  p { margin: 0 0 20px; }
+  .rows { margin: 8px 0 24px; }
+  .row { display: grid; grid-template-columns: 170px 1fr; gap: 8px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row .t { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+  .row .title { font-weight: 650; }
+  .row .detail { color: var(--muted); font-size: 24px; }
+  figure { margin: 0 0 24px; }
+  figure img { width: 100%; max-height: 340px; object-fit: cover; object-position: center; display: block; border-radius: 8px; }
+   .city figure img { max-height: 146px; }
+  .city h2 { margin-bottom: 12px; }
+  .city p { margin-bottom: 12px; }
+  .city .props div { padding: 8px 0; font-size: 22px; }
+  .city .cta { padding: 24px 28px; margin: 16px 0 16px; }
+  .city .cta p { font-size: 26px; }
+  .city .credits { font-size: 16px; }
+  .links.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .links.grid a { padding: 10px 0; font-size: 24px; }
+  figcaption { color: var(--muted); font-size: 20px; margin-top: 8px; }
+  a { color: var(--accent); }
+  .links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  .links a span { display: block; color: var(--muted); font-weight: 500; font-size: 20px; }
+  .cta {
+    background: #1c1914; color: #fffdf8;
+    padding: 36px 40px; border-radius: 16px; margin: 12px 0 28px;
+  }
+  .cta h2 { color: #fff; margin-bottom: 12px; }
+  .cta p { margin: 0; font-size: 30px; }
+  .credits { color: var(--muted); font-size: 18px; line-height: 1.45; margin: 0; }
+  ul { margin: 0 0 8px; padding: 0 0 0 28px; }
+  li { margin: 0 0 10px; }
+  @page { size: 1080px 1920px; margin: 0; }
+  @media print {
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 1080px; }
+    a { color: var(--accent); }
+    .shot { break-inside: avoid; page-break-after: always; page-break-inside: avoid; }
+    .shot:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="shot" id="shot-1">
+  <div class="hero">
+    <img src="../photos/gavea.jpg" alt="Pedra da Gávea elevándose sobre el bosque y la costa">
+    <div class="shade">
+      <p class="eyebrow">Rio de Janeiro</p>
+      <h1>Una caminata y un tour en Río para Jonathon</h1>
+    </div>
+  </div>
+  <div class="pad">
+    <p class="meta">Lunes 7 de dic. o martes 8 de dic. · los dos · desde Barra da Tijuca</p>
+    <p class="welcome">Jonathon, organicé tres formas de ir a las montañas y ver un poco de la ciudad. Elige la que más te guste y yo me encargo del resto.</p>
+    <div class="warn">
+      <strong>Si subimos a la Gávea, vamos con guía y salimos temprano</strong>
+      <p>La trepada de la Carrasqueira cerca de la cima es expuesta, y el parque recomienda llevar cuerda y que alguien del grupo tenga experiencia. El lunes y el martes se ven con mañana nublada, y llovizna desde las 15:00 aprox. No subimos a Pedra da Gávea si la roca está mojada. Ese sendero abre entre las 8:00 y las 14:00, y tenemos que estar de vuelta en el portón a las 17:00, o a las 18:00 en verano.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="val">Parcialmente nublado</div><div class="lab">Martes por la mañana</div><div class="det">Llovizna desde las 15:00 aprox.</div></div>
+      <div class="metric"><div class="val">R$330</div><div class="lab">Guía de la Gávea, por persona</div><div class="det">Rio Montanha, vamos en nuestro carro</div></div>
+      <div class="metric"><div class="val">18:00</div><div class="lab">Portón de la Gávea, en verano</div><div class="det">Última entrada 14:00</div></div>
+    </div>
+    <h2>Las tres opciones</h2>
+    <table>
+      <thead><tr><th>Opción</th><th>Horario</th><th>Esfuerzo</th><th>Por persona</th></tr></thead>
+      <tbody>
+        <tr class="pick"><td>1. Pedra da Gávea</td><td>Mar 7:00–15:00</td><td>Exigente, 6–8 h</td><td>R$330</td></tr>
+        <tr><td>2. Día de miradores</td><td>Mar por la mañana + 13:00</td><td>Fácil, luego moderado</td><td>R$160</td></tr>
+        <tr><td>3. Lunes por la mañana</td><td>Lun 8:00–11:00</td><td>Fácil o moderado</td><td>Gratis o R$160</td></tr>
+      </tbody>
+    </table>
+    <dl class="props">
+      <div><dt>1. Gávea</dt><dd>La vista más grande de Río, con una trepada y un rápel en el descenso. Con guía, sí. Donny lo recomienda.</dd></div>
+      <div><dt>2. Miradores</dt><dd>Pedra Bonita por la mañana; desde arriba despegan alas delta. Después, Dois Irmãos con vista a Ipanema y Leblon. Guía solo para Dois Irmãos, si queremos.</dd></div>
+      <div><dt>3. Lunes</dt><dd>Una primera mañana más liviana: Pedra Bonita gratis, o Dois Irmãos con guía. Las mismas vistas, menos del día.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="shot" id="shot-2">
+  <div class="pad">
+    <h2>1. Pedra da Gávea, martes</h2>
+    <div class="badge">Donny lo recomienda</div>
+    <p>Esta es la grande: 844 m, unos 7 km de ida y vuelta, con la trepada de la Carrasqueira cerca de la cima y un rápel en el descenso. Rio Montanha cobra R$330 por persona si vamos en nuestro carro, o R$420 con transporte, con guía bilingüe, equipo y seguro, saliendo a las 7:00 por unas 8 horas. Companhia da Escalada es la otra muy buena opción, de R$270 a R$760 por persona según el día, el tamaño del grupo y cómo paguemos. Prefieren salir a las 8:00 y en un día de semana, y el martes lo es. Crux Eco se reserva por WhatsApp y no publica un precio.</p>
+    <div class="rows">
+      <div class="row"><div class="t">6:30</div><div><div class="title">Salimos de Barra da Tijuca</div><div class="detail">El inicio del sendero está en Estrada Sorimã, en Barrinha, Itanhangá, a unos 15 a 20 minutos en carro</div></div></div>
+      <div class="row"><div class="t">7:00</div><div><div class="title">Nos encontramos con el guía</div><div class="detail">La hora de salida que sugiere Rio Montanha; el horario oficial del portón empieza a las 8:00</div></div></div>
+      <div class="row"><div class="t">7:00–12:00</div><div><div class="title">Subida por el bosque y la Carrasqueira</div><div class="detail">Unas 2 horas y 30 minutos de caminata y trepada, y luego un descanso en la cima</div></div></div>
+      <div class="row"><div class="t">12:00–15:00</div><div><div class="title">Bajada, con un rápel</div><div class="detail">Queremos estar fuera de la roca antes de la llovizna de la tarde</div></div></div>
+      <div class="row"><div class="t">16:30</div><div><div class="title">De vuelta en Barra, y después a cenar</div><div class="detail">Gabbiano abre el martes de 12:00 a 23:00</div></div></div>
+    </div>
+    <dl class="props">
+      <div><dt>Por persona</dt><dd>R$330 por el guía, más snacks, agua y la cena</dd></div>
+      <div><dt>Para los dos</dt><dd>R$660 en tarifas de guía si no usamos su transporte</dd></div>
+      <div><dt>Reservar</dt><dd><a href="https://riomontanha.com/pt/trilhas/pedra-gavea/">Rio Montanha, Pedra da Gávea</a></dd></div>
+    </dl>
+    <p><a href="https://companhiadaescalada.com.br/escaladas-rio-de-janeiro/trilha-da-pedra-da-gavea/">Companhia da Escalada, el mismo sendero</a></p>
+    <p><a href="https://cruxeco.com.br/">Crux Eco, por WhatsApp</a></p>
+  </div>
+</section>
+
+<section class="shot" id="shot-3">
+  <div class="pad">
+    <h2>2. Día de miradores, martes</h2>
+    <figure>
+      <img src="../photos/pedra-bonita.jpg" alt="Vista costera desde Pedra Bonita hacia São Conrado y la zona sur">
+      <figcaption>La vista desde Pedra Bonita</figcaption>
+    </figure>
+    <p>Pedra Bonita por la mañana y después Dois Irmãos. Pedra Bonita es un recorrido fácil de 1 a 1,5 horas, con una rampa de ala delta en la cima, y queda a un trayecto corto en carro desde Barra. Hay que empezar el sendero a más tardar a las 16:00, aunque la mañana es la mejor ventana de clima. Dois Irmãos es de nivel moderado, unas 3 horas desde Praça do Vidigal, con mototaxi subiendo por Vidigal. Una salida a las 15:30 cae en la ventana de llovizna del martes, así que la salida guiada de las 13:00 encaja mejor.</p>
+    <figure>
+      <img src="../photos/dois-irmaos.jpg" alt="Ipanema, Leblon y la laguna vistos desde la cima de Morro Dois Irmãos">
+      <figcaption>La vista desde Dois Irmãos</figcaption>
+    </figure>
+    <div class="rows">
+      <div class="row"><div class="t">8:00</div><div><div class="title">Pedra Bonita</div><div class="detail">El portón del parque abre a las 8:00; no hace falta guía</div></div></div>
+      <div class="row"><div class="t">10:00</div><div><div class="title">De vuelta al carro, y luego a Vidigal</div><div class="detail">Unos 30 a 40 minutos de Barra a Praça do Vidigal</div></div></div>
+      <div class="row"><div class="t">13:00</div><div><div class="title">Dois Irmãos con guía</div><div class="detail">R$160 por persona para los dos, con mototaxi o van; o vamos sin guía y pagamos unos R$14 por el mototaxi de ida y vuelta</div></div></div>
+      <div class="row"><div class="t">16:00</div><div><div class="title">De vuelta en Barra</div><div class="detail">Cena en Gabbiano si todavía queremos una mesa más tarde</div></div></div>
+    </div>
+    <dl class="props">
+      <div><dt>Por persona</dt><dd>R$160 por la caminata guiada de Dois Irmãos, o solo el mototaxi si vamos sin guía. Pedra Bonita no tiene entrada.</dd></div>
+      <div><dt>Reservar</dt><dd><a href="https://trilhadoisirmaos.com.br/produto/trilha-morro-dois-irmaos/">Trilha Dois Irmãos, 8:00 o 13:00</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="shot" id="shot-4">
+  <div class="pad">
+    <h2>3. Lunes por la mañana, la opción más liviana</h2>
+    <p>Elige el lunes si quieres algo más liviano, o si el pronóstico del martes sigue viéndose húmedo cuando cerremos el plan esta noche. El lunes en Barra está nublado, con poca lluvia por hora hasta mediados de la tarde. Pedra Bonita es el plan rápido: salimos a las 8:00, terminamos en unos 90 minutos, sin entrada y sin guía. Si quieres una vista más grande sin la trepada de la Gávea, tomamos el tour de Dois Irmãos de las 8:00 a R$160 por persona y terminamos a media mañana.</p>
+    <div class="rows">
+      <div class="row"><div class="t">8:00</div><div><div class="title">Pedra Bonita o Dois Irmãos</div><div class="detail">La que elijamos, empezamos a la apertura o en el tour de las 8:00</div></div></div>
+      <div class="row"><div class="t">11:00</div><div><div class="title">Terminamos, y después almuerzo en Barra</div><div class="detail">Gabbiano abre a las 12:00</div></div></div>
+    </div>
+    <dl class="props">
+      <div><dt>Por persona</dt><dd>Gratis en Pedra Bonita, o R$160 si vamos a Dois Irmãos con guía</dd></div>
+    </dl>
+
+    <h2>Cena en Barra</h2>
+    <p>Gabbiano, un restaurante italiano en el Shopping Barra Garden, Av. das Américas 3255, loja 142. La entrada queda al fondo del centro comercial, por Av. Celso Kelly. El martes abre de 12:00 a 23:00. Yo reservo cuando elijas el día.</p>
+    <p><a href="https://gabbiano.com.br/">Gabbiano</a></p>
+
+    <h2>Qué llevar</h2>
+    <ul>
+      <li>Zapatos de montaña con buen agarre, ropa liviana y una chaqueta delgada para la lluvia</li>
+      <li>Dos litros de agua por persona, más snacks para la Gávea</li>
+      <li>Gorra, bloqueador y repelente de insectos</li>
+      <li>Un poco de efectivo para un mototaxi o un snack en el parque</li>
+    </ul>
+
+    <h2>Clima y horarios del parque</h2>
+    <dl class="props">
+      <div><dt>Gávea</dt><dd><a href="https://parquenacionaldatijuca.rio/locais/pedra-da-gavea/">Entrada de 8:00 a 14:00, salida a más tardar a las 17:00, o a las 18:00 en verano</a></dd></div>
+      <div><dt>Pedra Bonita</dt><dd>Portón de 8:00 a 17:00, o a las 18:00 en verano; hay que empezar el sendero a más tardar a las 16:00. El parqueadero tiene cupo para 24 carros.</dd></div>
+      <div><dt>Martes 8 de dic.</dt><dd>Alrededor de Pedra da Gávea: máxima 29°C, mínima 23°C, 2.8 mm de lluvia, llovizna desde las 16:00 aprox. En Barra: máxima 27°C, 1.1 mm, llovizna desde las 15:00 aprox.</dd></div>
+      <div><dt>Lunes 7 de dic.</dt><dd>En Barra: máxima 29°C, 3.3 mm de lluvia, mañana nublada, llovizna desde las 15:00 aprox.</dd></div>
+      <div><dt>Más adelante en la semana</dt><dd>El miércoles y el jueves se ven más lluviosos, 8.3 mm y 10.1 mm.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="shot" id="shot-5">
+  <div class="pad city">
+    <h2>Si todavía queremos un día en la ciudad</h2>
+    <p>Cristo Redentor y el Pan de Azúcar son un viaje largo desde Barra, así que encajan mejor en una media jornada aparte que al terminar la Gávea. La Escadaria Selarón, Santa Teresa y Lapa se recorren gratis a pie, igual que las playas.</p>
+    <figure>
+      <img src="../photos/cristo.jpg" alt="Cristo Redentor en el Corcovado">
+      <figcaption>Cristo Redentor</figcaption>
+    </figure>
+    <dl class="props">
+      <div><dt>Cristo en tren</dt><dd>R$139 adulto, con el tren de ida y vuelta y el acceso al monumento, desde Cosme Velho. Tiquetes en <a href="https://www.tremdocorcovado.rio/en/ingressos">Trem do Corcovado</a>.</dd></div>
+      <div><dt>Cristo en van</dt><dd>Vans oficiales desde Copacabana, Largo do Machado o el centro de visitantes de Paineiras. La tarifa de adulto fue R$89 para una salida a las 9:00 desde Paineiras el 9 de dic.; el precio cambia según la fecha y la parada. Tiquetes en <a href="https://ingressos.paineirascorcovado.com.br/home">Paineiras Corcovado</a>.</dd></div>
+    </dl>
+    <figure>
+      <img src="../photos/sugarloaf.jpg" alt="El Pan de Azúcar y la estación del teleférico vistos desde el Morro da Urca">
+      <figcaption>El Pan de Azúcar desde el Morro da Urca</figcaption>
+    </figure>
+    <dl class="props">
+      <div><dt>Teleférico del Pan de Azúcar</dt><dd>Desde R$210, o desde R$165 para adultos nacidos o residentes en Brasil, en Av. Pasteur 520, Urca. De lunes a viernes de 8:30 a 21:00, último abordaje a las 19:30. Tiquetes en <a href="https://www.bondinho.com.br/pt/ingresso-bondinho">Parque Bondinho</a>.</dd></div>
+      <div><dt>Escalada al Pan de Azúcar</dt><dd>La ruta del Costão dura de 3 a 4 horas con guía, y después el descenso en teleférico es gratis para miembros de la FEMERJ. Companhia da Escalada indica de R$200 a R$430 por persona. Prefieren la tarde por la sombra, y eso se cruza con la llovizna del martes, así que una Gávea por la mañana encaja mejor. Detalles en <a href="https://companhiadaescalada.com.br/escaladas-rio-de-janeiro/escalada-no-costao-do-pao-de-acucar/">su página del Costão</a>.</dd></div>
+    </dl>
+
+    <h2>Enlaces</h2>
+    <div class="links grid">
+      <a href="https://riomontanha.com/pt/trilhas/pedra-gavea/">Pedra da Gávea con guía<span>Rio Montanha</span></a>
+      <a href="https://companhiadaescalada.com.br/escaladas-rio-de-janeiro/trilha-da-pedra-da-gavea/">El mismo sendero, salida en día de semana<span>Companhia da Escalada</span></a>
+      <a href="https://trilhadoisirmaos.com.br/produto/trilha-morro-dois-irmaos/">Dois Irmãos, 8:00 o 13:00<span>Trilha Dois Irmãos</span></a>
+      <a href="https://www.bondinho.com.br/pt/ingresso-bondinho">Tiquetes del Pan de Azúcar<span>Parque Bondinho</span></a>
+      <a href="https://ingressos.paineirascorcovado.com.br/home">Tiquetes de la van al Cristo<span>Paineiras Corcovado</span></a>
+      <a href="https://gabbiano.com.br/">Cena en Barra<span>Gabbiano</span></a>
+    </div>
+
+    <div class="cta">
+      <h2>Elige 1, 2 o 3 y dile a Donny</h2>
+      <p>Dime cuál quieres y yo reservo el guía y la cena. Esta noche revisamos el pronóstico del martes. Si sigue viéndose húmedo, vamos el lunes por la mañana.</p>
+    </div>
+    <p class="credits">Pronóstico de la tarde del 6 de dic. de 2026, en America/Sao_Paulo. Foto de Pedra da Gávea de Donatas Dabravolskas, CC BY-SA 4.0. Panorama de Pedra Bonita de Vinícius de Souza Naves, CC BY-SA 4.0. Fotos de Dois Irmãos y del Pan de Azúcar de Wilfredo Rodríguez (Wilfredor), CC0. Foto de Cristo Redentor de MPMrocha, CC BY-SA 4.0, todas a través de Wikimedia Commons. Precios de los guías tomados de los sitios de los operadores el mismo día. Horarios del parque según el protocolo de visitación del Parque Nacional da Tijuca y las páginas de los senderos. Tarifas del teleférico y del tren según las páginas oficiales de tiquetes. La tarifa de adulto de Paineiras citada es para el 9 de dic. a las 9:00 desde la parada de Paineiras, según se consultó el 4 de dic. de 2026; las tarifas varían según la fecha y el punto de abordaje.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
