@@ -1,0 +1,32 @@
+name: Add photos
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos into rio/photos
+        run: |
+          mkdir -p rio/photos
+          base="https://raw.githubusercontent.com/dwhitton1980/rio-plan/main/photos"
+          for f in gavea.jpg pedra-bonita.jpg dois-irmaos.jpg cristo.jpg sugarloaf.jpg; do
+            curl -fsSL -o "rio/photos/$f" "$base/$f"
+          done
+          ls -la rio/photos
+          file rio/photos/*
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rio/photos/*.jpg
+          if git diff --cached --quiet; then
+            echo "No photo changes to commit"
+          else
+            git commit -m "Add trail and city photos"
+            git push
+          fi
